@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="lixianzhu826 的个人主页 · Julia 笔记、研究与教学">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/main.css">
+   <title>lixianzhu826 · 个人主页</title>  
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && dark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+ <header class="site-nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/">lixianzhu826</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a class="nav-link" href="/">关于</a>
+      <a class="nav-link hide-mobile" href="/#research">研究</a>
+      <a class="nav-link hide-mobile" href="/#training">培训</a>
+      <a class="nav-link hide-mobile" href="/#teaching">教学</a>
+      <a class="nav-link hide-mobile" href="/#interests">兴趣</a>
+      <a class="nav-link" href="/blog/">Julia 笔记</a>
+      <a class="pill" href="https://github.com/lixianzhu826" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a id="lang-toggle" class="pill pill-accent" href="/en/" data-target="en">EN</a>
+      <button id="theme-toggle" class="pill pill-icon" type="button" aria-label="切换深色模式">☾</button>
+    </nav>
+  </div>
+</header>
+ 
+
+<!-- Content appended here -->
+<div class="franklin-content">
+<div class="container main-content">
+  <section id="about" class="section">
+    <div class="section-head"><h2>关于</h2><span class="rule"></span><span class="sec-num">01</span></div>
+    <div class="lead">
+
+<p>你好，我是 <strong>lixianzhu826</strong>。这里是我用 <strong>Julia &#43; Franklin</strong> 搭建的个人主页，用来整理学习笔记、分享可复现的代码示例，以及记录教学与工程实践中的想法。</p>
+<p>网站上的 Julia 代码块会在<strong>站点构建时真实执行</strong>，页面中展示的输出就是运行后的结果；点击顶部「Julia 笔记」可以阅读这些短笔记。</p>
+
+    </div>
+    <div id="interests" class="tag-list" aria-label="兴趣与技术栈">
+      <span class="tag">Julia</span>
+      <span class="tag">数值计算</span>
+      <span class="tag">数据清洗</span>
+      <span class="tag">会计与金融数据</span>
+      <span class="tag">开源工具</span>
+      <span class="tag">教学课件</span>
+    </div>
+  </section>
+
+  <section id="research" class="section">
+    <div class="section-head"><h2>研究</h2><span class="rule"></span><span class="sec-num">02</span></div>
+    <div class="info-grid">
+      <div class="info-card"><h3>语言与类型系统</h3><p>关注多重分派、类型稳定性以及它们如何让科学计算代码既简洁又高效。</p></div>
+      <div class="info-card"><h3>数据质量与缺失值</h3><p>研究会计与业务数据中的缺失值语义，以及三值逻辑在清洗流程中的边界情况。</p></div>
+      <div class="info-card"><h3>可复现文档</h3><p>把讲解、代码与真实运行结果放在同一篇文档里，让笔记本身成为可验证的示例。</p></div>
+    </div>
+  </section>
+
+  <section id="training" class="section">
+    <div class="section-head"><h2>培训</h2><span class="rule"></span><span class="sec-num">03</span></div>
+    <div class="info-grid">
+      <div class="info-card"><h3>Julia 入门工作坊</h3><p>面向有一定编程基础的同学，从类型、函数与数组出发，快速上手 Julia 的核心语法。</p></div>
+      <div class="info-card"><h3>面向业务场景的脚本实践</h3><p>结合真实表格与统计口径，演示如何写出清晰、可复用、可复算的数据处理脚本。</p></div>
+    </div>
+  </section>
+
+  <section id="teaching" class="section">
+    <div class="section-head"><h2>教学</h2><span class="rule"></span><span class="sec-num">04</span></div>
+    <div class="lead">
+
+<p>我倾向于用「小例子 &#43; 真实输出」的方式讲语法：少讲抽象规则，多看代码在具体场景下发生了什么。<a href="/blog/">Julia 笔记</a> 里的每篇短文都遵循这个思路，欢迎直接跳转阅读或提出修改建议。</p>
+
+    </div>
+  </section>
+</div>
+
+
+ <footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="section-head section-head-footer">
+      <h2>联系</h2><span class="rule"></span><span class="sec-num">05</span>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-desc">学术合作、课件交流或内训咨询，请通过 GitHub 联系——主页留言或在相关仓库提 issue。</p>
+        <a class="contact-btn" href="https://github.com/lixianzhu826" target="_blank" rel="noopener">github.com/lixianzhu826</a>
+      </div>
+      <dl class="meta-list">
+        <div><dt>SITE</dt><dd>lixianzhu826.github.io</dd></div>
+        <div><dt>CODE</dt><dd><a href="https://github.com/lixianzhu826" target="_blank" rel="noopener">github.com/lixianzhu826</a></dd></div>
+        <div><dt>NOTES</dt><dd><a href="/blog/">Julia 笔记</a></dd></div>
+      </dl>
+    </div>
+    <div class="copyright">© <span id="year"></span> lixianzhu826 · Built with Julia &amp; Franklin · Hosted on GitHub Pages</div>
+  </div>
+</footer>
+ 
+</div><!-- CONTENT ENDS HERE -->
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var root = document.documentElement;
+      function label() {
+        if (!btn) return;
+        var dark = root.getAttribute('data-theme') === 'dark';
+        btn.textContent = dark ? '☀' : '☾';
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      label();
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          label();
+        });
+      }
+      var y = document.getElementById('year');
+      if (y) y.textContent = String(new Date().getFullYear());
+      var lang = document.getElementById('lang-toggle');
+      if (lang) {
+        lang.addEventListener('click', function (e) {
+          var target = lang.getAttribute('data-target');
+          var p = window.location.pathname;
+          if (target === 'en') {
+            e.preventDefault();
+            window.location.href = p.indexOf('/blog/') === 0 ? '/en' + p : '/en/';
+          } else if (p.indexOf('/en') === 0) {
+            e.preventDefault();
+            window.location.href = p.replace(/^\/en/, '') || '/';
+          }
+        });
+      }
+    })();
+  </script>
+  </body>
+</html>

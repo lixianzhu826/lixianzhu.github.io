@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="lixianzhu826 的个人主页 · Julia 笔记、研究与教学">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/main.css">
+   <title>Multiple Dispatch in Depreciation Calculations</title>  
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && dark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+ <header class="site-nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/en/">lixianzhu826</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link" href="/en/">About</a>
+      <a class="nav-link hide-mobile" href="/en/#research">Research</a>
+      <a class="nav-link hide-mobile" href="/en/#training">Training</a>
+      <a class="nav-link hide-mobile" href="/en/#teaching">Teaching</a>
+      <a class="nav-link hide-mobile" href="/en/#interests">Interests</a>
+      <a class="nav-link active" href="/en/blog/">Julia Notes</a>
+      <a class="pill" href="https://github.com/lixianzhu826" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a id="lang-toggle" class="pill pill-accent" href="/" data-target="zh">中</a>
+      <button id="theme-toggle" class="pill pill-icon" type="button" aria-label="Toggle dark mode">☾</button>
+    </nav>
+  </div>
+</header>
+ 
+
+
+<!-- Content appended here -->
+<div class="franklin-content">
+
+<div class="container main-content"><article class="article">
+  <a class="back-link" href="/en/blog/">← Back to Julia Notes</a>
+  <div class="article-header">
+    <span class="post-date">2026-12-25</span>
+    <h1>Multiple Dispatch in Depreciation Calculations</h1>
+    <div class="article-meta">Julia · Types &amp; Functions</div>
+  </div>
+  <div class="prose">
+
+<p>In accounting, the formula for annual depreciation depends on the method. Julia&#39;s <strong>multiple dispatch</strong> lets us define several methods with the same name <code>annual</code>, one per argument type, and have Julia pick the right one automatically — no long <code>if-else</code> chain.</p>
+<p>Below are two depreciation methods and their first-year results:</p>
+<pre><code class="language-julia">abstract type DepreciationMethod end
+
+struct StraightLine&#123;T&lt;:Real&#125; &lt;: DepreciationMethod
+    cost::T
+    salvage::T
+    life::Int
+end
+
+struct DoubleDeclining&#123;T&lt;:Real&#125; &lt;: DepreciationMethod
+    cost::T
+    life::Int
+    rate::T
+end
+
+annual&#40;m::StraightLine&#41; &#61; &#40;m.cost - m.salvage&#41; / m.life
+annual&#40;m::DoubleDeclining&#41; &#61; m.cost * m.rate
+
+a &#61; StraightLine&#40;10000.0, 1000.0, 5&#41;
+b &#61; DoubleDeclining&#40;10000.0, 5, 2.0 / 5&#41;
+println&#40;&quot;Straight-line annual depreciation:        &quot;, round&#40;annual&#40;a&#41;; digits &#61; 2&#41;&#41;
+println&#40;&quot;Double-declining first-year depreciation: &quot;, round&#40;annual&#40;b&#41;; digits &#61; 2&#41;&#41;</code></pre>
+
+<div class="code-caption">↑ Executed by Julia when this site was built</div>
+
+
+<span class="output-label">Build-time output</span>
+
+<pre><code class="plaintext code-output">Straight-line annual depreciation:        1800.0
+Double-declining first-year depreciation: 4000.0
+</code></pre>
+<h2 id="why_this_scales"><a href="#why_this_scales" class="header-anchor">Why this scales</a></h2>
+<ul>
+<li><p><strong>Extending needs no edits to old code</strong>: add a <code>struct</code> and an <code>annual</code> method for a new method; callers stay untouched.</p>
+</li>
+<li><p><strong>Type constraints catch mistakes early</strong>: <code>cost</code> and <code>salvage</code> must be <code>Real</code>, <code>life</code> must be <code>Int</code>, so wrong inputs fail loudly instead of producing silent errors.</p>
+</li>
+<li><p><strong>Reproducible output</strong>: the result was computed during the build, so what you read is exactly what the author verified.</p>
+</li>
+</ul>
+
+  </div>
+</article></div>
+
+ <footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="section-head section-head-footer">
+      <h2>Contact</h2><span class="rule"></span><span class="sec-num">05</span>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-desc">For collaboration, course materials, or Julia training, reach out on GitHub — leave a message on the profile or open an issue in a repository.</p>
+        <a class="contact-btn" href="https://github.com/lixianzhu826" target="_blank" rel="noopener">github.com/lixianzhu826</a>
+      </div>
+      <dl class="meta-list">
+        <div><dt>SITE</dt><dd>lixianzhu826.github.io</dd></div>
+        <div><dt>CODE</dt><dd><a href="https://github.com/lixianzhu826" target="_blank" rel="noopener">github.com/lixianzhu826</a></dd></div>
+        <div><dt>NOTES</dt><dd><a href="/en/blog/">Julia Notes</a></dd></div>
+      </dl>
+    </div>
+    <div class="copyright">© <span id="year"></span> lixianzhu826 · Built with Julia &amp; Franklin · Hosted on GitHub Pages</div>
+  </div>
+</footer>
+ 
+
+</div><!-- CONTENT ENDS HERE -->
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var root = document.documentElement;
+      function label() {
+        if (!btn) return;
+        var dark = root.getAttribute('data-theme') === 'dark';
+        btn.textContent = dark ? '☀' : '☾';
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      label();
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          label();
+        });
+      }
+      var y = document.getElementById('year');
+      if (y) y.textContent = String(new Date().getFullYear());
+      var lang = document.getElementById('lang-toggle');
+      if (lang) {
+        lang.addEventListener('click', function (e) {
+          var target = lang.getAttribute('data-target');
+          var p = window.location.pathname;
+          if (target === 'en') {
+            e.preventDefault();
+            window.location.href = p.indexOf('/blog/') === 0 ? '/en' + p : '/en/';
+          } else if (p.indexOf('/en') === 0) {
+            e.preventDefault();
+            window.location.href = p.replace(/^\/en/, '') || '/';
+          }
+        });
+      }
+    })();
+  </script>
+  </body>
+</html>

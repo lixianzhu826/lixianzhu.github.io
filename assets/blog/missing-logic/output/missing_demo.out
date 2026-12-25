@@ -1,0 +1,5 @@
+missing == 0          -> missing
+ismissing.(amounts)   -> Bool[0, 1, 0, 0]
+coalesce 填充后求和   -> 350.0
+skipmissing 求和      -> 350.0
+skipmissing 有效条数  -> 3

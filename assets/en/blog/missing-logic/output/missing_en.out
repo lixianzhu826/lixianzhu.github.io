@@ -1,0 +1,5 @@
+missing == 0          -> missing
+ismissing.(amounts)   -> Bool[0, 1, 0, 0]
+sum after coalesce    -> 350.0
+sum(skipmissing)      -> 350.0
+count(skipmissing)    -> 3

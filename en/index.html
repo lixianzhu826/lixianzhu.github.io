@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="lixianzhu826 的个人主页 · Julia 笔记、研究与教学">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/main.css">
+   <title>lixianzhu826 · Homepage</title>  
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && dark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+ <header class="site-nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/en/">lixianzhu826</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link" href="/en/">About</a>
+      <a class="nav-link hide-mobile" href="/en/#research">Research</a>
+      <a class="nav-link hide-mobile" href="/en/#training">Training</a>
+      <a class="nav-link hide-mobile" href="/en/#teaching">Teaching</a>
+      <a class="nav-link hide-mobile" href="/en/#interests">Interests</a>
+      <a class="nav-link" href="/en/blog/">Julia Notes</a>
+      <a class="pill" href="https://github.com/lixianzhu826" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a id="lang-toggle" class="pill pill-accent" href="/" data-target="zh">中</a>
+      <button id="theme-toggle" class="pill pill-icon" type="button" aria-label="Toggle dark mode">☾</button>
+    </nav>
+  </div>
+</header>
+ 
+
+
+<!-- Content appended here -->
+<div class="franklin-content">
+<div class="container main-content">
+  <section id="about" class="section">
+    <div class="section-head"><h2>About</h2><span class="rule"></span><span class="sec-num">01</span></div>
+    <div class="lead">
+
+<p>Hello, I&#39;m <strong>lixianzhu826</strong>. This site is built with <strong>Julia &#43; Franklin</strong> as a place for study notes, reproducible code examples, and thoughts on teaching and engineering.</p>
+<p>Every Julia code block here is <strong>executed at build time</strong> — the outputs you see are real. Visit <a href="/en/blog/">Julia Notes</a> for the short articles.</p>
+
+    </div>
+    <div id="interests" class="tag-list" aria-label="Interests">
+      <span class="tag">Julia</span>
+      <span class="tag">Numerical Computing</span>
+      <span class="tag">Data Cleaning</span>
+      <span class="tag">Accounting Data</span>
+      <span class="tag">Open Source</span>
+      <span class="tag">Course Material</span>
+    </div>
+  </section>
+
+  <section id="research" class="section">
+    <div class="section-head"><h2>Research</h2><span class="rule"></span><span class="sec-num">02</span></div>
+    <div class="info-grid">
+      <div class="info-card"><h3>Languages &amp; Types</h3><p>Multiple dispatch, type stability, and how they make numerical code both concise and fast.</p></div>
+      <div class="info-card"><h3>Data Quality</h3><p>Missing-value semantics in accounting data and the edge cases of three-valued logic in cleaning pipelines.</p></div>
+      <div class="info-card"><h3>Reproducible Documents</h3><p>Explanations, code, and real outputs in one document, so every note is verifiable.</p></div>
+    </div>
+  </section>
+
+  <section id="training" class="section">
+    <div class="section-head"><h2>Training</h2><span class="rule"></span><span class="sec-num">03</span></div>
+    <div class="info-grid">
+      <div class="info-card"><h3>Julia Workshop</h3><p>A hands-on introduction to types, functions, and arrays for programmers new to Julia.</p></div>
+      <div class="info-card"><h3>Practical Data Scripts</h3><p>Turning real spreadsheets and reporting rules into clear, reusable, reproducible scripts.</p></div>
+    </div>
+  </section>
+
+  <section id="teaching" class="section">
+    <div class="section-head"><h2>Teaching</h2><span class="rule"></span><span class="sec-num">04</span></div>
+    <div class="lead">
+
+<p>I prefer teaching through small examples and real outputs: less abstract rule-making, more concrete observation. Every article in <a href="/en/blog/">Julia Notes</a> follows that approach — feedback and suggestions are welcome.</p>
+
+    </div>
+  </section>
+</div>
+
+ <footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="section-head section-head-footer">
+      <h2>Contact</h2><span class="rule"></span><span class="sec-num">05</span>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-desc">For collaboration, course materials, or Julia training, reach out on GitHub — leave a message on the profile or open an issue in a repository.</p>
+        <a class="contact-btn" href="https://github.com/lixianzhu826" target="_blank" rel="noopener">github.com/lixianzhu826</a>
+      </div>
+      <dl class="meta-list">
+        <div><dt>SITE</dt><dd>lixianzhu826.github.io</dd></div>
+        <div><dt>CODE</dt><dd><a href="https://github.com/lixianzhu826" target="_blank" rel="noopener">github.com/lixianzhu826</a></dd></div>
+        <div><dt>NOTES</dt><dd><a href="/en/blog/">Julia Notes</a></dd></div>
+      </dl>
+    </div>
+    <div class="copyright">© <span id="year"></span> lixianzhu826 · Built with Julia &amp; Franklin · Hosted on GitHub Pages</div>
+  </div>
+</footer>
+ 
+
+</div><!-- CONTENT ENDS HERE -->
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var root = document.documentElement;
+      function label() {
+        if (!btn) return;
+        var dark = root.getAttribute('data-theme') === 'dark';
+        btn.textContent = dark ? '☀' : '☾';
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      label();
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          label();
+        });
+      }
+      var y = document.getElementById('year');
+      if (y) y.textContent = String(new Date().getFullYear());
+      var lang = document.getElementById('lang-toggle');
+      if (lang) {
+        lang.addEventListener('click', function (e) {
+          var target = lang.getAttribute('data-target');
+          var p = window.location.pathname;
+          if (target === 'en') {
+            e.preventDefault();
+            window.location.href = p.indexOf('/blog/') === 0 ? '/en' + p : '/en/';
+          } else if (p.indexOf('/en') === 0) {
+            e.preventDefault();
+            window.location.href = p.replace(/^\/en/, '') || '/';
+          }
+        });
+      }
+    })();
+  </script>
+  </body>
+</html>
